@@ -167,8 +167,8 @@ npm or yarn
 Clone the repository
 
 ```
-git clone https://github.com/Pimz25/Breezy-ai-assitant_Group-project.git
-cd breezy
+git clone https://github.com/Pimz25/Breezy-ai-assistant_Group-project.git
+mv Breezy-ai-assistant_Group-project breezy && cd breezy
 ```
 
 Install dependencies
