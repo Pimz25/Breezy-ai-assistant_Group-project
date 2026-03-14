@@ -167,7 +167,7 @@ npm or yarn
 Clone the repository
 
 ```
-git clone <repository-url>
+git clone https://github.com/Pimz25/Breezy-ai-assitant_Group-project.git
 cd breezy
 ```
 
