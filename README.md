@@ -238,3 +238,13 @@ http://localhost:3000
    - `https://<your-domain>/api/auth/callback/github`
 5. In the Firebase console, make sure Firestore is enabled and its security rules allow the app to read and write the `users` collection.
 
+
+---
+
+# Acknowledgement of AI Assistance
+
+The deployment stage of this project was completed with the help of Claude Code, an AI coding assistant developed by Anthropic. Its involvement stopped at deployment. The application itself, including its design and every feature described above, was built by our team during the course.
+
+Several problems stood between the existing code and a working deployment on Vercel, and Claude Code was responsible for finding and fixing them. The npm lockfile no longer matched `package.json`, so a clean install failed. More seriously, Google and GitHub sign-in sent a request to `http://localhost:3000`, which would have broken as soon as the site went live. It also noticed that the authentication middleware loaded Firestore and bcryptjs inside the Edge Runtime, where neither belongs; the fix was to split the authentication configuration so that only Edge-compatible code reaches the middleware. The list of environment variables and the Vercel instructions in this README are its work as well.
+
+Once these changes were in place, it checked that the production build succeeded and that the main pages and authentication endpoints responded correctly on a local server. I asked for all of this to be done on a separate branch. That way I could go through each modification myself before merging it into the main codebase.
