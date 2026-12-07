@@ -80,7 +80,7 @@ export interface Questions {
 export interface CreateUserOptions {
   name: string
   email: string
-  provider: 'credentials' | 'google'
+  provider: 'credentials' | 'google' | 'github'
   password?: string // required only for credentials
 }
 

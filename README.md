@@ -196,6 +196,12 @@ GEMINI_API_KEY=
 AUTH_SECRET=
 AUTH_URL=http://localhost:3000
 
+# OAuth sign-in (optional; only needed for Google / GitHub login)
+AUTH_GOOGLE_ID=
+AUTH_GOOGLE_SECRET=
+AUTH_GITHUB_ID=
+AUTH_GITHUB_SECRET=
+
 NEXT_PUBLIC_FIREBASE_API_KEY=
 NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=
 NEXT_PUBLIC_FIREBASE_PROJECT_ID=
@@ -218,3 +224,17 @@ Open:
 ```
 http://localhost:3000
 ```
+
+---
+
+# Deployment (Vercel)
+
+1. Push the repository to GitHub, then on [vercel.com](https://vercel.com) choose **Add New → Project** and import it. The framework preset is detected as **Next.js**; keep the default build command (`next build`) and output settings.
+2. In **Settings → Environment Variables**, add every variable from the list above, except `AUTH_URL` (Vercel detects the deployment URL automatically).
+   - Generate `AUTH_SECRET` with `npx auth secret` or `openssl rand -base64 32`.
+3. Deploy.
+4. If you use Google or GitHub sign-in, add the production callback URLs to the OAuth apps:
+   - `https://<your-domain>/api/auth/callback/google`
+   - `https://<your-domain>/api/auth/callback/github`
+5. In the Firebase console, make sure Firestore is enabled and its security rules allow the app to read and write the `users` collection.
+
